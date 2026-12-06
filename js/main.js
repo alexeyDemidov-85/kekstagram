@@ -27,6 +27,13 @@ const COMMENTS = [
   'Я поскользнулся на банановой кожуре и уронил фотоаппарат на кота и у меня получилась фотография лучше.',
   'Лица у людей на фотке перекошены, как будто их избивают. Как можно было поймать такой неудачный момент?!'
 ];
+
+const COUNT_PHOTOS = 25;
+const MIN_COUNT_LIKES = 15;
+const MAX_COUNT_LIKES = 200;
+const MIN_COUNT_COMMENTS = 0;
+const MAX_COUNT_COMMENTS = 30;
+const COUNT_USERS = 6;
 // Libraries
 
 const getRandomInteger = (a, b) => {
@@ -48,7 +55,7 @@ const generateUniqueId = () => {
 };
 const getUniqueId = generateUniqueId();
 const getPhotoId = generateUniqueId();
-const getAvatar = () => `img/avatar-${getRandomInteger(1, 6)}.svg`;
+const getAvatar = () => `img/avatar-${getRandomInteger(1, COUNT_USERS)}.svg`;
 const getName = () => getRandomElementFromArray(NAMES);
 
 const getComment = () => {
@@ -71,11 +78,11 @@ const getPhoto = () => {
     id: id,
     url: `photos/${id}.jpg`,
     description: `Описание фотографии ${id}`,
-    likes: getRandomInteger(15, 200),
-    comments: getComments(getRandomInteger(0, 30)),
+    likes: getRandomInteger(MIN_COUNT_LIKES, MAX_COUNT_LIKES),
+    comments: getComments(getRandomInteger(MIN_COUNT_COMMENTS, MAX_COUNT_COMMENTS)),
   };
 };
 
-const getPhotos = Array.from({length: 25}, getPhoto);
+const getPhotos = Array.from({length: COUNT_PHOTOS}, getPhoto);
 
 console.log(getPhotos);
